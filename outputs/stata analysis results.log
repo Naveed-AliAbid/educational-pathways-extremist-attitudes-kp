@@ -1,0 +1,1404 @@
+-------------------------------------------------------------------------------
+      name:  <unnamed>
+       log:  c:\Users\hp\Desktop\Extremisim\FINAL_SUBMISSION_DATA_PACKAGE\outpu
+> ts/stata analysis results.log
+  log type:  text
+ opened on:   1 Jan 2027, 21:32:32
+
+. 
+. use "data/survey data clean.dta", clear
+
+. assert _N == 493
+
+. isid ID
+
+. assert inlist(Madrassa, 0, 1)
+
+. assert inrange(Dept, 1, 5)
+
+. assert inrange(Year, 1, 4)
+
+. 
+. * Verify exact composite-to-item agreement
+. egen double chk_exm = rowmean(E1-E14)
+
+. egen double chk_opm = rowmean(OE1-OE10)
+
+. egen double chk_ct  = rowmean(CT1-CT10)
+
+. egen double chk_rel = rowmean(R1-R10)
+
+. egen double chk_sda = rowtotal(SD1-SD10)
+
+. assert abs(EXM - chk_exm) < 1e-8
+
+. assert abs(OPM - chk_opm) < 1e-8
+
+. assert abs(CT  - chk_ct)  < 1e-8
+
+. assert abs(REL - chk_rel) < 1e-8
+
+. assert abs(SDA - chk_sda) < 1e-8
+
+. drop chk_*
+
+. 
+. * ---------------------------------------------------------------------------
+> ---
+. * 2. Sample composition, descriptive statistics, reliability, and correlation
+> s
+. * ---------------------------------------------------------------------------
+> ---
+. display _n "=== TABLE 1: DISCIPLINE BY PRIOR MADRASSA SCHOOLING ==="
+
+=== TABLE 1: DISCIPLINE BY PRIOR MADRASSA SCHOOLING ===
+
+. tabulate Dept Madrassa, row col
+
++-------------------+
+| Key               |
+|-------------------|
+|     frequency     |
+|  row percentage   |
+| column percentage |
++-------------------+
+
+                      |    Recorded prior
+                      |  madrassa schooling
+  Academic discipline | No prior   Prior mad |     Total
+----------------------+----------------------+----------
+      Islamic Studies |        56         45 |       101 
+                      |     55.45      44.55 |    100.00 
+                      |     17.55      25.86 |     20.49 
+----------------------+----------------------+----------
+              English |        61         35 |        96 
+                      |     63.54      36.46 |    100.00 
+                      |     19.12      20.11 |     19.47 
+----------------------+----------------------+----------
+              History |        68         27 |        95 
+                      |     71.58      28.42 |    100.00 
+                      |     21.32      15.52 |     19.27 
+----------------------+----------------------+----------
+International Relatio |        72         28 |       100 
+                      |     72.00      28.00 |    100.00 
+                      |     22.57      16.09 |     20.28 
+----------------------+----------------------+----------
+    Political Science |        62         39 |       101 
+                      |     61.39      38.61 |    100.00 
+                      |     19.44      22.41 |     20.49 
+----------------------+----------------------+----------
+                Total |       319        174 |       493 
+                      |     64.71      35.29 |    100.00 
+                      |    100.00     100.00 |    100.00 
+
+. 
+. display _n "=== BACKGROUND CHARACTERISTICS BY PRIOR MADRASSA SCHOOLING ==="
+
+=== BACKGROUND CHARACTERISTICS BY PRIOR MADRASSA SCHOOLING ===
+
+. tabulate Income Madrassa, col
+
++-------------------+
+| Key               |
+|-------------------|
+|     frequency     |
+| column percentage |
++-------------------+
+
+                      |    Recorded prior
+    Household monthly |  madrassa schooling
+      income category | No prior   Prior mad |     Total
+----------------------+----------------------+----------
+  Lower (<30,000 PKR) |        82         57 |       139 
+                      |     25.71      32.76 |     28.19 
+----------------------+----------------------+----------
+Middle (30,000-70,000 |       163         82 |       245 
+                      |     51.10      47.13 |     49.70 
+----------------------+----------------------+----------
+  Upper (>70,000 PKR) |        74         35 |       109 
+                      |     23.20      20.11 |     22.11 
+----------------------+----------------------+----------
+                Total |       319        174 |       493 
+                      |    100.00     100.00 |    100.00 
+
+. tabulate Location Madrassa, col
+
++-------------------+
+| Key               |
+|-------------------|
+|     frequency     |
+| column percentage |
++-------------------+
+
+           |    Recorded prior
+Residentia |  madrassa schooling
+l locality | No prior   Prior mad |     Total
+-----------+----------------------+----------
+     Rural |       114         76 |       190 
+           |     35.74      43.68 |     38.54 
+-----------+----------------------+----------
+     Urban |       205         98 |       303 
+           |     64.26      56.32 |     61.46 
+-----------+----------------------+----------
+     Total |       319        174 |       493 
+           |    100.00     100.00 |    100.00 
+
+. tabulate Gender Madrassa, col
+
++-------------------+
+| Key               |
+|-------------------|
+|     frequency     |
+| column percentage |
++-------------------+
+
+           |    Recorded prior
+  Recorded |  madrassa schooling
+    gender | No prior   Prior mad |     Total
+-----------+----------------------+----------
+      Male |       169        100 |       269 
+           |     52.98      57.47 |     54.56 
+-----------+----------------------+----------
+    Female |       150         74 |       224 
+           |     47.02      42.53 |     45.44 
+-----------+----------------------+----------
+     Total |       319        174 |       493 
+           |    100.00     100.00 |    100.00 
+
+. tabulate Year Madrassa, col
+
++-------------------+
+| Key               |
+|-------------------|
+|     frequency     |
+| column percentage |
++-------------------+
+
+  Academic |    Recorded prior
+   year of |  madrassa schooling
+     study | No prior   Prior mad |     Total
+-----------+----------------------+----------
+    Year 1 |        82         39 |       121 
+           |     25.71      22.41 |     24.54 
+-----------+----------------------+----------
+    Year 2 |        90         48 |       138 
+           |     28.21      27.59 |     27.99 
+-----------+----------------------+----------
+    Year 3 |        79         38 |       117 
+           |     24.76      21.84 |     23.73 
+-----------+----------------------+----------
+    Year 4 |        68         49 |       117 
+           |     21.32      28.16 |     23.73 
+-----------+----------------------+----------
+     Total |       319        174 |       493 
+           |    100.00     100.00 |    100.00 
+
+. tabstat Age, by(Year) statistics(n mean sd min max)
+
+Summary for variables: Age
+Group variable: Year (Academic year of study)
+
+  Year |         N      Mean        SD       Min       Max
+-------+--------------------------------------------------
+Year 1 |       121  18.19835  1.061601        18        29
+Year 2 |       138  21.03623  1.186354        18        24
+Year 3 |       117        21   1.32613        18        25
+Year 4 |       117  23.87179    .42626        22        24
+-------+--------------------------------------------------
+ Total |       493  21.00406  2.239697        18        29
+----------------------------------------------------------
+
+. 
+. display _n "=== TABLE 2: PRINCIPAL MEASURES BY PRIOR MADRASSA SCHOOLING ==="
+
+=== TABLE 2: PRINCIPAL MEASURES BY PRIOR MADRASSA SCHOOLING ===
+
+. tabstat EXM OPM CT REL SDA, statistics(n mean sd min max)
+
+   Stats |       EXM       OPM        CT       REL       SDA
+---------+--------------------------------------------------
+       N |       493       493       493       493       493
+    Mean |   3.43605  3.263444  3.310953  3.234888  5.286004
+      SD |  .8821437  .6044541  .5784421  .5946918   2.51446
+     Min |  1.214286       1.5       1.7       1.7         0
+     Max |  5.714286       4.7         5       4.7        10
+------------------------------------------------------------
+
+. tabstat EXM OPM CT REL SDA, by(Madrassa) statistics(n mean sd)
+
+Summary statistics: N, Mean, SD
+Group variable: Madrassa (Recorded prior madrassa schooling)
+
+        Madrassa |       EXM       OPM        CT       REL       SDA
+-----------------+--------------------------------------------------
+No prior madrass |       319       319       319       319       319
+                 |  3.288315  3.361372  3.361129  3.168025  5.225705
+                 |  .8803632  .5981017  .5889389  .5719707  2.570851
+-----------------+--------------------------------------------------
+Prior madrassa r |       174       174       174       174       174
+                 |  3.706897  3.083908  3.218966  3.357471  5.396552
+                 |  .8212291  .5756873  .5484999  .6173095  2.411003
+-----------------+--------------------------------------------------
+           Total |       493       493       493       493       493
+                 |   3.43605  3.263444  3.310953  3.234888  5.286004
+                 |  .8821437  .6044541  .5784421  .5946918   2.51446
+--------------------------------------------------------------------
+
+. 
+. display _n "=== INTERNAL CONSISTENCY (CRONBACH'S ALPHA) ==="
+
+=== INTERNAL CONSISTENCY (CRONBACH'S ALPHA) ===
+
+. alpha E1-E14, asis
+
+Test scale = mean(unstandardized items)
+
+Average interitem covariance:     .6944712
+Number of items in the scale:           14
+Scale reliability coefficient:      0.8924
+
+. alpha OE1-OE10, asis
+
+Test scale = mean(unstandardized items)
+
+Average interitem covariance:     .2651421
+Number of items in the scale:           10
+Scale reliability coefficient:      0.7257
+
+. alpha CT1-CT10, asis
+
+Test scale = mean(unstandardized items)
+
+Average interitem covariance:     .2543481
+Number of items in the scale:           10
+Scale reliability coefficient:      0.7602
+
+. alpha R1-R10, asis
+
+Test scale = mean(unstandardized items)
+
+Average interitem covariance:     .2820842
+Number of items in the scale:           10
+Scale reliability coefficient:      0.7976
+
+. alpha SD1-SD10, asis
+
+Test scale = mean(unstandardized items)
+
+Average interitem covariance:     .0427593
+Number of items in the scale:           10
+Scale reliability coefficient:      0.6769
+
+. 
+. display _n "=== BIVARIATE CORRELATIONS ==="
+
+=== BIVARIATE CORRELATIONS ===
+
+. pwcorr EXM OPM CT REL POLORI SDA Age Madrassa, sig
+
+             |      EXM      OPM       CT      REL   POLORI      SDA      Age
+-------------+---------------------------------------------------------------
+         EXM |   1.0000 
+             |
+             |
+         OPM |  -0.3390   1.0000 
+             |   0.0000
+             |
+          CT |  -0.3096   0.4070   1.0000 
+             |   0.0000   0.0000
+             |
+         REL |   0.1022  -0.1208   0.0255   1.0000 
+             |   0.0232   0.0073   0.5717
+             |
+      POLORI |   0.1198  -0.2300  -0.1138   0.2522   1.0000 
+             |   0.0077   0.0000   0.0114   0.0000
+             |
+         SDA |  -0.0030  -0.0118  -0.0138  -0.0214   0.0493   1.0000 
+             |   0.9468   0.7941   0.7606   0.6360   0.2748
+             |
+         Age |   0.0464   0.0090   0.0612   0.0951   0.0964  -0.0110   1.0000 
+             |   0.3035   0.8414   0.1752   0.0347   0.0324   0.8069
+             |
+    Madrassa |   0.2270  -0.2196  -0.1176   0.1524   0.0814   0.0325   0.0575 
+             |   0.0000   0.0000   0.0090   0.0007   0.0709   0.4715   0.2027
+             |
+
+             | Madrassa
+-------------+---------
+    Madrassa |   1.0000 
+             |
+             |
+
+. 
+. display _n "=== DEPARTMENTAL DESCRIPTIVES AND ONE-WAY ANOVA ==="
+
+=== DEPARTMENTAL DESCRIPTIVES AND ONE-WAY ANOVA ===
+
+. tabstat EXM OPM CT REL, by(Dept) statistics(n mean sd)
+
+Summary statistics: N, Mean, SD
+Group variable: Dept (Academic discipline)
+
+            Dept |       EXM       OPM        CT       REL
+-----------------+----------------------------------------
+ Islamic Studies |       101       101       101       101
+                 |  4.490806  2.985149  3.062376  3.372277
+                 |  .4969975  .6498286   .560509  .6125551
+-----------------+----------------------------------------
+         English |        96        96        96        96
+                 |  3.775298   3.30081  3.336458  3.180208
+                 |  .6242486  .4561649  .5345179  .5893118
+-----------------+----------------------------------------
+         History |        95        95        95        95
+                 |  2.806767  3.510526  3.535789  3.102105
+                 |  .6444487  .5886287  .5755508  .6366433
+-----------------+----------------------------------------
+International Re |       100       100       100       100
+                 |  3.062857      3.25     3.342     3.286
+                 |   .673533  .6264377  .5597943  .5803204
+-----------------+----------------------------------------
+Political Scienc |       101       101       101       101
+                 |  3.020237  3.287129  3.293069  3.223762
+                 |  .6691026  .5702041  .5715343  .5282326
+-----------------+----------------------------------------
+           Total |       493       493       493       493
+                 |   3.43605  3.263444  3.310953  3.234888
+                 |  .8821437  .6044541  .5784421  .5946918
+----------------------------------------------------------
+
+. oneway EXM Dept
+
+                        Analysis of variance
+    Source              SS         df      MS            F     Prob > F
+------------------------------------------------------------------------
+Between groups      192.422073      4   48.1055183    123.27     0.0000
+ Within groups       190.44122    488   .390248402
+------------------------------------------------------------------------
+    Total           382.863293    492   .778177426
+
+Bartlett's equal-variances test: chi2(4) =  11.3391    Prob>chi2 = 0.023
+
+. oneway OPM Dept
+
+                        Analysis of variance
+    Source              SS         df      MS            F     Prob > F
+------------------------------------------------------------------------
+Between groups      13.8307747      4   3.45769368     10.17     0.0000
+ Within groups      165.928672    488   .340017771
+------------------------------------------------------------------------
+    Total           179.759447    492    .36536473
+
+Bartlett's equal-variances test: chi2(4) =  13.4421    Prob>chi2 = 0.009
+
+. oneway CT Dept
+
+                        Analysis of variance
+    Source              SS         df      MS            F     Prob > F
+------------------------------------------------------------------------
+Between groups      11.2343621      4   2.80859052      8.94     0.0000
+ Within groups       153.38649    488   .314316578
+------------------------------------------------------------------------
+    Total           164.620852    492   .334595227
+
+Bartlett's equal-variances test: chi2(4) =   0.6239    Prob>chi2 = 0.960
+
+. oneway REL Dept
+
+                        Analysis of variance
+    Source              SS         df      MS            F     Prob > F
+------------------------------------------------------------------------
+Between groups      4.14219755      4   1.03554939      2.98     0.0191
+ Within groups      169.857721    488   .348069101
+------------------------------------------------------------------------
+    Total           173.999919    492   .353658372
+
+Bartlett's equal-variances test: chi2(4) =   3.7480    Prob>chi2 = 0.441
+
+. 
+. display _n "=== WITHIN-DEPARTMENT UNADJUSTED SCHOOLING MEANS ==="
+
+=== WITHIN-DEPARTMENT UNADJUSTED SCHOOLING MEANS ===
+
+. table (Dept) (Madrassa), statistic(count EXM) statistic(mean EXM) statistic(s
+> d EXM)
+
+---------------------------------------------------------------------------------------------------
+                                 |                 Recorded prior madrassa schooling               
+                                 |  No prior madrassa recorded   Prior madrassa recorded      Total
+---------------------------------+-----------------------------------------------------------------
+Academic discipline              |                                                                 
+  Islamic Studies                |                                                                 
+    Number of non-missing values |                          56                        45        101
+    Mean                         |                    4.470663                  4.515873   4.490806
+    Standard deviation           |                    .5289007                  .4588566   .4969975
+  English                        |                                                                 
+    Number of non-missing values |                          61                        35         96
+    Mean                         |                    3.607728                  4.067347   3.775298
+    Standard deviation           |                    .5266088                  .6791667   .6242486
+  History                        |                                                                 
+    Number of non-missing values |                          68                        27         95
+    Mean                         |                    2.688025                   3.10582   2.806767
+    Standard deviation           |                    .6331179                  .5821017   .6444487
+  International Relations        |                                                                 
+    Number of non-missing values |                          72                        28        100
+    Mean                         |                    3.005952                  3.209184   3.062857
+    Standard deviation           |                     .688754                  .6205502    .673533
+  Political Science              |                                                                 
+    Number of non-missing values |                          62                        39        101
+    Mean                         |                    2.892414                  3.223443   3.020237
+    Standard deviation           |                    .6945962                  .5784762   .6691026
+  Total                          |                                                                 
+    Number of non-missing values |                         319                       174        493
+    Mean                         |                    3.288315                  3.706897    3.43605
+    Standard deviation           |                    .8803632                  .8212291   .8821437
+---------------------------------------------------------------------------------------------------
+
+. 
+. * ---------------------------------------------------------------------------
+> ---
+. * 3. Figure 1: Recorded Prior Madrassa Schooling across Academic Disciplines
+. * ---------------------------------------------------------------------------
+> ---
+. preserve
+
+. quietly summarize Madrassa
+
+. local overall_pct = 100 * r(mean)
+
+. local overall_lbl : display %4.1f `overall_pct'
+
+. 
+. collapse (sum) yes=Madrassa (count) total=Madrassa, by(Dept)
+
+. gen percent = 100 * yes / total
+
+. gen y_pct = percent + 3.4
+
+. gen y_cnt = percent + 0.9
+
+. gen str12 lbl_pct = string(percent, "%4.1f") + "%"
+
+. gen str16 lbl_cnt = "(" + string(yes) + "/" + string(total) + ")"
+
+. 
+. twoway ///
+>     (bar percent Dept if Dept == 1, barwidth(0.56) fcolor("38 78 104") lcolor
+> ("28 58 78") lwidth(vthin)) ///
+>     (bar percent Dept if Dept > 1,  barwidth(0.56) fcolor("96 125 148") lcolo
+> r("72 96 116") lwidth(vthin)) ///
+>     (scatter y_pct Dept, msymbol(none) mlabel(lbl_pct) mlabposition(0) mlabsi
+> ze(medsmall) mlabcolor("28 34 40")) ///
+>     (scatter y_cnt Dept, msymbol(none) mlabel(lbl_cnt) mlabposition(0) mlabsi
+> ze(vsmall) mlabcolor("100 108 116")), ///
+>     yline(`overall_pct', lcolor("168 72 48") lpattern(shortdash) lwidth(thin)
+> ) ///
+>     text(37.6 3.55 "{it:Overall sample mean: `overall_lbl'%}", size(vsmall) c
+> olor("150 62 42") place(e)) ///
+>     xlabel(1 `""Islamic" "Studies""' 2 "English" 3 "History" 4 `""Internation
+> al" "Relations""' 5 `""Political" "Science""', ///
+>         labsize(small) labcolor("38 44 50") tlength(1.2) tlcolor("90 98 106")
+> ) ///
+>     ylabel(0(10)50, angle(horizontal) labsize(small) labcolor("55 62 70") ///
+>         tlength(1.2) tlcolor("90 98 106") grid glcolor("236 239 242") glwidth
+> (vthin)) ///
+>     ytitle("Recorded prior madrassa schooling (%)", size(medsmall) color("32 
+> 38 44") margin(0 3 0 0)) ///
+>     xtitle("") ///
+>     yscale(range(0 54) lcolor("75 82 90") lwidth(vthin)) ///
+>     xscale(range(0.45 5.55) lcolor("75 82 90") lwidth(vthin)) ///
+>     graphregion(color(white) lcolor(white) margin(3 4 3 3)) ///
+>     plotregion(color(white) lstyle(none) margin(2 2 0 2)) ///
+>     xsize(7.2) ysize(4.0) ///
+>     legend(off) scheme(s1color)
+
+. graph export "figures/Figure1_Schooling_Composition.png", width(3000) replace
+file figures/Figure1_Schooling_Composition.png saved as PNG format
+
+. restore
+
+. 
+. * ---------------------------------------------------------------------------
+> ---
+. * 4. Regression sequence (HC3) and sensitivity models (Tables 3-6)
+. * ---------------------------------------------------------------------------
+> ---
+. tempname results
+
+. postfile `results' str28 model str32 term double b se lo hi p n r2 using "out
+> puts/regression_terms.dta", replace
+(file outputs/regression_terms.dta not found)
+
+. 
+. * S0: Unadjusted schooling
+. regress EXM Madrassa, vce(hc3)
+
+Linear regression                               Number of obs     =        493
+                                                F(1, 491)         =      27.65
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.0515
+                                                Root MSE          =     .85999
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    Madrassa |   .4185814   .0795965     5.26   0.000     .2621897    .5749731
+       _cons |   3.288315   .0493683    66.61   0.000     3.191316    3.385314
+------------------------------------------------------------------------------
+
+. matrix T = r(table)
+
+. local terms : colnames T
+
+. local j = 0
+
+. foreach term of local terms {
+  2.     local ++j
+  3.     if T[2,`j'] > 0 & T[2,`j'] < . post `results' ("S0") ("`term'") (T[1,`
+> j']) (T[2,`j']) (T[5,`j']) (T[6,`j']) (T[4,`j']) (e(N)) (e(r2))
+  4. }
+
+. 
+. * S1: Plus current background (income, locality, age, gender)
+. regress EXM Madrassa ib1.Income ib1.Location Age ib1.Gender, vce(hc3)
+
+Linear regression                               Number of obs     =        493
+                                                F(6, 486)         =      34.14
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.2824
+                                                Root MSE          =     .75188
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    Madrassa |   .3355767   .0713914     4.70   0.000     .1953028    .4758507
+             |
+      Income |
+Middle (..)  |  -.3253437   .0787925    -4.13   0.000    -.4801596   -.1705278
+Upper (>..)  |  -.4706622   .0955677    -4.92   0.000    -.6584391   -.2828854
+             |
+    Location |
+      Urban  |  -.7253963    .069902   -10.38   0.000    -.8627438   -.5880487
+         Age |   .0201342   .0148404     1.36   0.176     -.009025    .0492934
+             |
+      Gender |
+     Female  |   .1657396   .0691938     2.40   0.017     .0297837    .3016954
+       _cons |    3.53098   .3127229    11.29   0.000     2.916524    4.145436
+------------------------------------------------------------------------------
+
+. matrix T = r(table)
+
+. local terms : colnames T
+
+. local j = 0
+
+. foreach term of local terms {
+  2.     local ++j
+  3.     if T[2,`j'] > 0 & T[2,`j'] < . post `results' ("S1") ("`term'") (T[1,`
+> j']) (T[2,`j']) (T[5,`j']) (T[6,`j']) (T[4,`j']) (e(N)) (e(r2))
+  4. }
+
+. 
+. * S2: Plus academic discipline
+. regress EXM Madrassa ib1.Income ib1.Location Age ib1.Gender ib1.Dept, vce(hc3
+> )
+
+Linear regression                               Number of obs     =        493
+                                                F(10, 482)        =      78.96
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6227
+                                                Root MSE          =     .54747
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    Madrassa |   .2460729   .0519585     4.74   0.000     .1439797    .3481661
+             |
+      Income |
+Middle (..)  |  -.2502884   .0609485    -4.11   0.000     -.370046   -.1305308
+Upper (>..)  |  -.3668254   .0708767    -5.18   0.000    -.5060909     -.22756
+             |
+    Location |
+      Urban  |  -.4920911   .0554138    -8.88   0.000    -.6009736   -.3832086
+         Age |   .0212197   .0107352     1.98   0.049     .0001262    .0423132
+             |
+      Gender |
+     Female  |   .0946433   .0511376     1.85   0.065    -.0058369    .1951235
+             |
+        Dept |
+    English  |  -.4039734   .0863096    -4.68   0.000     -.573563   -.2343839
+    History  |  -1.409356   .0848102   -16.62   0.000       -1.576   -1.242713
+Internati..  |  -1.071022   .0933932   -11.47   0.000     -1.25453   -.8875142
+Political..  |  -1.221751   .0815639   -14.98   0.000    -1.382015   -1.061486
+             |
+       _cons |   4.186213   .2339605    17.89   0.000     3.726505    4.645922
+------------------------------------------------------------------------------
+
+. matrix T = r(table)
+
+. local terms : colnames T
+
+. local j = 0
+
+. foreach term of local terms {
+  2.     local ++j
+  3.     if T[2,`j'] > 0 & T[2,`j'] < . post `results' ("S2") ("`term'") (T[1,`
+> j']) (T[2,`j']) (T[5,`j']) (T[6,`j']) (T[4,`j']) (e(N)) (e(r2))
+  4. }
+
+. 
+. * S3: Main full conditional model (plus OPM and CT)
+. regress EXM Madrassa ib1.Income ib1.Location Age ib1.Gender ib1.Dept OPM CT, 
+> vce(hc3)
+
+Linear regression                               Number of obs     =        493
+                                                F(12, 480)        =      80.87
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6613
+                                                Root MSE          =     .51979
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    Madrassa |   .1768542   .0508549     3.48   0.001     .0769285    .2767799
+             |
+      Income |
+Middle (..)  |  -.2535569   .0596817    -4.25   0.000    -.3708265   -.1362873
+Upper (>..)  |  -.3717444   .0679926    -5.47   0.000    -.5053442   -.2381446
+             |
+    Location |
+      Urban  |  -.5090883   .0542271    -9.39   0.000    -.6156402   -.4025364
+         Age |   .0239347   .0104517     2.29   0.022     .0033978    .0444715
+             |
+      Gender |
+     Female  |   .0984594   .0487949     2.02   0.044     .0025813    .1943374
+             |
+        Dept |
+    English  |  -.2919916   .0854827    -3.42   0.001    -.4599581    -.124025
+    History  |  -1.226608   .0856541   -14.32   0.000    -1.394911   -1.058305
+Internati..  |  -.9721919   .0920386   -10.56   0.000     -1.15304   -.7913436
+Political..  |  -1.118376   .0796245   -14.05   0.000    -1.274831   -.9619201
+             |
+         OPM |  -.1961612   .0454797    -4.31   0.000    -.2855252   -.1067973
+          CT |  -.1787491   .0462506    -3.86   0.000    -.2696278   -.0878704
+       _cons |   5.298788   .2783908    19.03   0.000     4.751773    5.845803
+------------------------------------------------------------------------------
+
+. matrix T = r(table)
+
+. local terms : colnames T
+
+. local j = 0
+
+. foreach term of local terms {
+  2.     local ++j
+  3.     if T[2,`j'] > 0 & T[2,`j'] < . post `results' ("S3") ("`term'") (T[1,`
+> j']) (T[2,`j']) (T[5,`j']) (T[6,`j']) (T[4,`j']) (e(N)) (e(r2))
+  4. }
+
+. 
+. * D0-D3: Departmental contrasts (reference = Islamic Studies)
+. regress EXM ib1.Dept, vce(hc3)
+
+Linear regression                               Number of obs     =        493
+                                                F(4, 488)         =     152.20
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.5026
+                                                Root MSE          =      .6247
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        Dept |
+    English  |  -.7155086    .081068    -8.83   0.000    -.8747941   -.5562231
+    History  |  -1.684039   .0829958   -20.29   0.000    -1.847112   -1.520966
+Internati..  |  -1.427949   .0839783   -17.00   0.000    -1.592953   -1.262945
+Political..  |  -1.470569    .083349   -17.64   0.000    -1.634336   -1.306802
+             |
+       _cons |   4.490806   .0496997    90.36   0.000     4.393154    4.588458
+------------------------------------------------------------------------------
+
+. matrix T = r(table)
+
+. local terms : colnames T
+
+. local j = 0
+
+. foreach term of local terms {
+  2.     local ++j
+  3.     if T[2,`j'] > 0 & T[2,`j'] < . post `results' ("D0") ("`term'") (T[1,`
+> j']) (T[2,`j']) (T[5,`j']) (T[6,`j']) (T[4,`j']) (e(N)) (e(r2))
+  4. }
+
+. 
+. regress EXM ib1.Dept ib1.Income ib1.Location Age ib1.Gender, vce(hc3)
+
+Linear regression                               Number of obs     =        493
+                                                F(9, 483)         =      86.10
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6054
+                                                Root MSE          =     .55928
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        Dept |
+    English  |   -.416874   .0874386    -4.77   0.000     -.588681    -.245067
+    History  |  -1.444322   .0847075   -17.05   0.000    -1.610762   -1.277881
+Internati..  |  -1.105241   .0924593   -11.95   0.000    -1.286913   -.9235689
+Political..  |  -1.230766     .08109   -15.18   0.000    -1.390099   -1.071433
+             |
+      Income |
+Middle (..)  |  -.2631524   .0607374    -4.33   0.000    -.3824946   -.1438102
+Upper (>..)  |  -.3818303   .0714283    -5.35   0.000    -.5221789   -.2414817
+             |
+    Location |
+      Urban  |   -.504504   .0566643    -8.90   0.000    -.6158431    -.393165
+         Age |   .0246983   .0109887     2.25   0.025     .0031068    .0462899
+             |
+      Gender |
+     Female  |   .0815548   .0519868     1.57   0.117    -.0205935     .183703
+       _cons |   4.241321   .2405819    17.63   0.000     3.768605    4.714038
+------------------------------------------------------------------------------
+
+. matrix T = r(table)
+
+. local terms : colnames T
+
+. local j = 0
+
+. foreach term of local terms {
+  2.     local ++j
+  3.     if T[2,`j'] > 0 & T[2,`j'] < . post `results' ("D1") ("`term'") (T[1,`
+> j']) (T[2,`j']) (T[5,`j']) (T[6,`j']) (T[4,`j']) (e(N)) (e(r2))
+  4. }
+
+. 
+. regress EXM ib1.Dept ib1.Income ib1.Location Age ib1.Gender Madrassa, vce(hc3
+> )
+
+Linear regression                               Number of obs     =        493
+                                                F(10, 482)        =      78.96
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6227
+                                                Root MSE          =     .54747
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        Dept |
+    English  |  -.4039734   .0863096    -4.68   0.000     -.573563   -.2343839
+    History  |  -1.409356   .0848102   -16.62   0.000       -1.576   -1.242713
+Internati..  |  -1.071022   .0933932   -11.47   0.000     -1.25453   -.8875142
+Political..  |  -1.221751   .0815639   -14.98   0.000    -1.382015   -1.061486
+             |
+      Income |
+Middle (..)  |  -.2502884   .0609485    -4.11   0.000     -.370046   -.1305308
+Upper (>..)  |  -.3668254   .0708767    -5.18   0.000    -.5060909     -.22756
+             |
+    Location |
+      Urban  |  -.4920911   .0554138    -8.88   0.000    -.6009736   -.3832086
+         Age |   .0212197   .0107352     1.98   0.049     .0001262    .0423132
+             |
+      Gender |
+     Female  |   .0946433   .0511376     1.85   0.065    -.0058369    .1951235
+    Madrassa |   .2460729   .0519585     4.74   0.000     .1439797    .3481661
+       _cons |   4.186213   .2339605    17.89   0.000     3.726505    4.645922
+------------------------------------------------------------------------------
+
+. matrix T = r(table)
+
+. local terms : colnames T
+
+. local j = 0
+
+. foreach term of local terms {
+  2.     local ++j
+  3.     if T[2,`j'] > 0 & T[2,`j'] < . post `results' ("D2") ("`term'") (T[1,`
+> j']) (T[2,`j']) (T[5,`j']) (T[6,`j']) (T[4,`j']) (e(N)) (e(r2))
+  4. }
+
+. 
+. regress EXM ib1.Dept ib1.Income ib1.Location Age ib1.Gender Madrassa OPM CT, 
+> vce(hc3)
+
+Linear regression                               Number of obs     =        493
+                                                F(12, 480)        =      80.87
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6613
+                                                Root MSE          =     .51979
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+        Dept |
+    English  |  -.2919916   .0854827    -3.42   0.001    -.4599581    -.124025
+    History  |  -1.226608   .0856541   -14.32   0.000    -1.394911   -1.058305
+Internati..  |  -.9721919   .0920386   -10.56   0.000     -1.15304   -.7913436
+Political..  |  -1.118376   .0796245   -14.05   0.000    -1.274831   -.9619201
+             |
+      Income |
+Middle (..)  |  -.2535569   .0596817    -4.25   0.000    -.3708265   -.1362873
+Upper (>..)  |  -.3717444   .0679926    -5.47   0.000    -.5053442   -.2381446
+             |
+    Location |
+      Urban  |  -.5090883   .0542271    -9.39   0.000    -.6156402   -.4025364
+         Age |   .0239347   .0104517     2.29   0.022     .0033978    .0444715
+             |
+      Gender |
+     Female  |   .0984594   .0487949     2.02   0.044     .0025813    .1943374
+    Madrassa |   .1768542   .0508549     3.48   0.001     .0769285    .2767799
+         OPM |  -.1961612   .0454797    -4.31   0.000    -.2855252   -.1067973
+          CT |  -.1787491   .0462506    -3.86   0.000    -.2696278   -.0878704
+       _cons |   5.298788   .2783908    19.03   0.000     4.751773    5.845803
+------------------------------------------------------------------------------
+
+. matrix T = r(table)
+
+. local terms : colnames T
+
+. local j = 0
+
+. foreach term of local terms {
+  2.     local ++j
+  3.     if T[2,`j'] > 0 & T[2,`j'] < . post `results' ("D3") ("`term'") (T[1,`
+> j']) (T[2,`j']) (T[5,`j']) (T[6,`j']) (T[4,`j']) (e(N)) (e(r2))
+  4. }
+
+. 
+. * Sensitivity models (Table 6)
+. regress EXM Madrassa ib1.Income ib1.Location Age ib1.Gender ib1.Dept OPM CT R
+> EL, vce(hc3)
+
+Linear regression                               Number of obs     =        493
+                                                F(13, 479)        =      74.73
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6624
+                                                Root MSE          =     .51945
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    Madrassa |   .1682024   .0517234     3.25   0.001     .0665696    .2698352
+             |
+      Income |
+Middle (..)  |  -.2561587   .0593715    -4.31   0.000    -.3728194    -.139498
+Upper (>..)  |  -.3774059    .067761    -5.57   0.000    -.5105515   -.2442604
+             |
+    Location |
+      Urban  |  -.5137981   .0543548    -9.45   0.000    -.6206015   -.4069948
+         Age |    .022691   .0105129     2.16   0.031     .0020338    .0433482
+             |
+      Gender |
+     Female  |   .1004915   .0486725     2.06   0.039     .0048534    .1961296
+             |
+        Dept |
+    English  |  -.2783786   .0859583    -3.24   0.001    -.4472805   -.1094767
+    History  |  -1.210439   .0853097   -14.19   0.000    -1.378066   -1.042811
+Internati..  |  -.9646779   .0914196   -10.55   0.000    -1.144311    -.785045
+Political..  |  -1.108636   .0795933   -13.93   0.000    -1.265031   -.9522409
+             |
+         OPM |  -.1912084   .0463271    -4.13   0.000    -.2822379   -.1001789
+          CT |  -.1848157   .0466875    -3.96   0.000    -.2765532   -.0930782
+         REL |    .052453   .0443279     1.18   0.237    -.0346482    .1395543
+       _cons |   5.157437   .3033598    17.00   0.000     4.561356    5.753517
+------------------------------------------------------------------------------
+
+. matrix T = r(table)
+
+. local terms : colnames T
+
+. local j = 0
+
+. foreach term of local terms {
+  2.     local ++j
+  3.     if T[2,`j'] > 0 & T[2,`j'] < . post `results' ("S4_religiosity") ("`te
+> rm'") (T[1,`j']) (T[2,`j']) (T[5,`j']) (T[6,`j']) (T[4,`j']) (e(N)) (e(r2))
+  4. }
+
+. 
+. regress EXM Madrassa ib1.Income ib1.Location Age ib1.Gender ib1.Dept OPM CT R
+> EL POLORI ib1.Year, vce(hc3)
+
+Linear regression                               Number of obs     =        493
+                                                F(17, 475)        =      56.14
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6683
+                                                Root MSE          =     .51709
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    Madrassa |   .1747816   .0517372     3.38   0.001     .0731195    .2764438
+             |
+      Income |
+Middle (..)  |  -.2540027   .0584282    -4.35   0.000    -.3688123    -.139193
+Upper (>..)  |  -.3826156   .0681027    -5.62   0.000    -.5164354   -.2487959
+             |
+    Location |
+      Urban  |  -.5235663   .0556123    -9.41   0.000    -.6328429   -.4142897
+         Age |   .0432723   .0234077     1.85   0.065    -.0027231    .0892678
+             |
+      Gender |
+     Female  |   .0945135   .0490358     1.93   0.055    -.0018404    .1908674
+             |
+        Dept |
+    English  |  -.2583056    .086637    -2.98   0.003    -.4285448   -.0880664
+    History  |  -1.193526   .0853873   -13.98   0.000     -1.36131   -1.025742
+Internati..  |  -.9410479   .0908916   -10.35   0.000    -1.119647   -.7624485
+Political..  |  -1.100437   .0799288   -13.77   0.000    -1.257495   -.9433788
+             |
+         OPM |  -.1915777   .0460781    -4.16   0.000    -.2821198   -.1010356
+          CT |  -.1822973   .0468786    -3.89   0.000    -.2744124   -.0901821
+         REL |   .0477222   .0456057     1.05   0.296    -.0418917    .1373361
+      POLORI |   .0113353   .0213985     0.53   0.597    -.0307121    .0533828
+             |
+        Year |
+     Year 2  |  -.0676775   .0898481    -0.75   0.452    -.2442265    .1088714
+     Year 3  |    .071807    .089145     0.81   0.421    -.1033604    .2469744
+     Year 4  |  -.1559409   .1490366    -1.05   0.296    -.4487934    .1369117
+             |
+       _cons |   4.722275   .4703195    10.04   0.000     3.798111    5.646439
+------------------------------------------------------------------------------
+
+. matrix T = r(table)
+
+. local terms : colnames T
+
+. local j = 0
+
+. foreach term of local terms {
+  2.     local ++j
+  3.     if T[2,`j'] > 0 & T[2,`j'] < . post `results' ("S5_political_year") ("
+> `term'") (T[1,`j']) (T[2,`j']) (T[5,`j']) (T[6,`j']) (T[4,`j']) (e(N)) (e(r2)
+> )
+  4. }
+
+. 
+. regress EXM Madrassa ib1.Income ib1.Location Age ib1.Gender ib1.Dept OPM CT R
+> EL POLORI ib1.Year SDA, vce(hc3)
+
+Linear regression                               Number of obs     =        493
+                                                F(18, 474)        =      52.94
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6684
+                                                Root MSE          =     .51752
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    Madrassa |    .173617   .0517587     3.35   0.001     .0719121    .2753218
+             |
+      Income |
+Middle (..)  |  -.2550941   .0587832    -4.34   0.000     -.370602   -.1395862
+Upper (>..)  |   -.383736    .068359    -5.61   0.000    -.5180602   -.2494119
+             |
+    Location |
+      Urban  |  -.5260813   .0559229    -9.41   0.000    -.6359687   -.4161939
+         Age |    .042757   .0235204     1.82   0.070    -.0034602    .0889742
+             |
+      Gender |
+     Female  |   .0946647   .0490976     1.93   0.054    -.0018112    .1911406
+             |
+        Dept |
+    English  |  -.2571956   .0868499    -2.96   0.003    -.4278541   -.0865371
+    History  |   -1.19137   .0852816   -13.97   0.000    -1.358947   -1.023793
+Internati..  |  -.9405952    .091103   -10.32   0.000    -1.119611   -.7615795
+Political..  |  -1.098594   .0802582   -13.69   0.000      -1.2563   -.9408879
+             |
+         OPM |  -.1919184   .0460143    -4.17   0.000    -.2823356   -.1015012
+          CT |  -.1822064   .0469258    -3.88   0.000    -.2744147   -.0899981
+         REL |   .0487364   .0458159     1.06   0.288    -.0412909    .1387637
+      POLORI |   .0108193   .0214414     0.50   0.614    -.0313127    .0529514
+             |
+        Year |
+     Year 2  |  -.0641931   .0903747    -0.71   0.478    -.2417777    .1133914
+     Year 3  |   .0731407   .0893396     0.82   0.413    -.1024099    .2486913
+     Year 4  |  -.1516455   .1497672    -1.01   0.312    -.4459353    .1426444
+             |
+         SDA |   .0042161   .0090394     0.47   0.641    -.0135461    .0219784
+       _cons |   4.709556   .4728288     9.96   0.000     3.780457    5.638656
+------------------------------------------------------------------------------
+
+. matrix T = r(table)
+
+. local terms : colnames T
+
+. local j = 0
+
+. foreach term of local terms {
+  2.     local ++j
+  3.     if T[2,`j'] > 0 & T[2,`j'] < . post `results' ("S6_desirability") ("`t
+> erm'") (T[1,`j']) (T[2,`j']) (T[5,`j']) (T[6,`j']) (T[4,`j']) (e(N)) (e(r2))
+  4. }
+
+. 
+. * Sensitivity: Excluding the 5 documented anomaly/edge cases (IDs 30, 95, 109
+> , 330, 455)
+. regress EXM Madrassa ib1.Income ib1.Location Age ib1.Gender ib1.Dept OPM CT i
+> f !inlist(ID, 30, 95, 109, 330, 455), vce(hc3)
+
+Linear regression                               Number of obs     =        488
+                                                F(12, 475)        =      80.75
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6617
+                                                Root MSE          =     .52158
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    Madrassa |   .1728207   .0513253     3.37   0.001     .0719681    .2736734
+             |
+      Income |
+Middle (..)  |  -.2494919   .0603431    -4.13   0.000    -.3680644   -.1309195
+Upper (>..)  |  -.3677736   .0693775    -5.30   0.000    -.5040984   -.2314487
+             |
+    Location |
+      Urban  |  -.5103971   .0547126    -9.33   0.000    -.6179057   -.4028885
+         Age |    .022422   .0107392     2.09   0.037     .0013198    .0435242
+             |
+      Gender |
+     Female  |   .0976919   .0492601     1.98   0.048     .0008973    .1944865
+             |
+        Dept |
+    English  |  -.2971234   .0858471    -3.46   0.001    -.4658103   -.1284364
+    History  |  -1.230986   .0862208   -14.28   0.000    -1.400408   -1.061565
+Internati..  |  -.9711828   .0921943   -10.53   0.000    -1.152342   -.7900237
+Political..  |  -1.116149   .0798814   -13.97   0.000    -1.273113    -.959184
+             |
+         OPM |  -.1961526   .0457594    -4.29   0.000    -.2860685   -.1062367
+          CT |  -.1858171   .0474116    -3.92   0.000    -.2789796   -.0926546
+       _cons |   5.352278   .2867033    18.67   0.000     4.788914    5.915641
+------------------------------------------------------------------------------
+
+. matrix T = r(table)
+
+. local terms : colnames T
+
+. local j = 0
+
+. foreach term of local terms {
+  2.     local ++j
+  3.     if T[2,`j'] > 0 & T[2,`j'] < . post `results' ("S3_no_anomalies") ("`t
+> erm'") (T[1,`j']) (T[2,`j']) (T[5,`j']) (T[6,`j']) (T[4,`j']) (e(N)) (e(r2))
+  4. }
+
+. 
+. * Sensitivity: Clustered by department_unit_id (15 units)
+. regress EXM Madrassa ib1.Income ib1.Location Age ib1.Gender ib1.Dept OPM CT, 
+> vce(cluster department_unit_id)
+
+Linear regression                               Number of obs     =        493
+                                                F(12, 14)         =   27361.07
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6613
+                                                Root MSE          =     .51979
+
+                    (Std. err. adjusted for 15 clusters in department_unit_id)
+------------------------------------------------------------------------------
+             |               Robust
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    Madrassa |   .1768542   .0514308     3.44   0.004     .0665461    .2871623
+             |
+      Income |
+Middle (..)  |  -.2535569   .0743007    -3.41   0.004    -.4129161   -.0941977
+Upper (>..)  |  -.3717444   .0863758    -4.30   0.001     -.557002   -.1864868
+             |
+    Location |
+      Urban  |  -.5090883   .0877627    -5.80   0.000    -.6973206   -.3208561
+         Age |   .0239347   .0117061     2.04   0.060    -.0011725    .0490418
+             |
+      Gender |
+     Female  |   .0984594   .0460494     2.14   0.051    -.0003068    .1972255
+             |
+        Dept |
+    English  |  -.2919916   .0663937    -4.40   0.001    -.4343919   -.1495912
+    History  |  -1.226608   .0733621   -16.72   0.000    -1.383954   -1.069262
+Internati..  |  -.9721919   .0701145   -13.87   0.000    -1.122572   -.8218113
+Political..  |  -1.118376    .089064   -12.56   0.000    -1.309399   -.9273525
+             |
+         OPM |  -.1961612   .0586836    -3.34   0.005    -.3220251   -.0702974
+          CT |  -.1787491   .0307853    -5.81   0.000     -.244777   -.1127212
+       _cons |   5.298788   .3247348    16.32   0.000     4.602301    5.995275
+------------------------------------------------------------------------------
+
+. matrix T = r(table)
+
+. local terms : colnames T
+
+. local j = 0
+
+. foreach term of local terms {
+  2.     local ++j
+  3.     if T[2,`j'] > 0 & T[2,`j'] < . post `results' ("S3_cluster_unit") ("`t
+> erm'") (T[1,`j']) (T[2,`j']) (T[5,`j']) (T[6,`j']) (T[4,`j']) (e(N)) (e(r2))
+  4. }
+
+. 
+. postclose `results'
+
+. 
+. * Exploratory interaction checks
+. display _n "=== SCHOOLING BY DEPARTMENT INTERACTION CHECK ==="
+
+=== SCHOOLING BY DEPARTMENT INTERACTION CHECK ===
+
+. regress EXM i.Madrassa##ib1.Dept ib1.Income ib1.Location Age ib1.Gender OPM C
+> T, vce(hc3)
+
+Linear regression                               Number of obs     =        493
+                                                F(16, 476)        =      61.62
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6660
+                                                Root MSE          =     .51833
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    Madrassa |
+Prior mad..  |  -.0168341   .1096993    -0.15   0.878    -.2323888    .1987206
+             |
+        Dept |
+    English  |  -.4497349    .108396    -4.15   0.000    -.6627287   -.2367412
+    History  |  -1.331564   .1092161   -12.19   0.000     -1.54617   -1.116959
+Internati..  |  -1.060854   .1132299    -9.37   0.000    -1.283346   -.8383614
+Political..  |  -1.198067   .1115874   -10.74   0.000    -1.417332   -.9788024
+             |
+    Madrassa#|
+        Dept |
+Prior mad.. #|
+    English  |   .3860456   .1621447     2.38   0.018     .0674377    .7046535
+Prior mad.. #|
+    History  |   .2467368   .1559275     1.58   0.114    -.0596546    .5531282
+Prior mad.. #|
+Internati..  |   .1960349   .1663404     1.18   0.239    -.1308174    .5228872
+Prior mad.. #|
+Political..  |   .1730247   .1439148     1.20   0.230    -.1097621    .4558115
+             |
+      Income |
+Middle (..)  |  -.2591303   .0596219    -4.35   0.000    -.3762848   -.1419757
+Upper (>..)  |  -.3702278   .0691921    -5.35   0.000    -.5061875   -.2342681
+             |
+    Location |
+      Urban  |  -.5111256   .0540362    -9.46   0.000    -.6173045   -.4049466
+         Age |     .02424   .0105734     2.29   0.022     .0034637    .0450162
+             |
+      Gender |
+     Female  |   .0948676   .0492511     1.93   0.055    -.0019089    .1916441
+         OPM |  -.1976965   .0451574    -4.38   0.000     -.286429   -.1089639
+          CT |  -.1683663   .0461787    -3.65   0.000    -.2591055    -.077627
+       _cons |   5.356199   .2864173    18.70   0.000       4.7934    5.918997
+------------------------------------------------------------------------------
+
+. testparm i.Madrassa#i.Dept
+
+ ( 1)  1.Madrassa#2.Dept = 0
+ ( 2)  1.Madrassa#3.Dept = 0
+ ( 3)  1.Madrassa#4.Dept = 0
+ ( 4)  1.Madrassa#5.Dept = 0
+
+       F(  4,   476) =    1.50
+            Prob > F =    0.2024
+
+. 
+. display _n "=== ACADEMIC YEAR SENSITIVITY WITHOUT AGE ==="
+
+=== ACADEMIC YEAR SENSITIVITY WITHOUT AGE ===
+
+. regress EXM Madrassa ib1.Income ib1.Location ib1.Gender ib1.Dept OPM CT REL P
+> OLORI ib1.Year, vce(hc3)
+
+Linear regression                               Number of obs     =        493
+                                                F(16, 476)        =      59.54
+                                                Prob > F          =     0.0000
+                                                R-squared         =     0.6657
+                                                Root MSE          =     .51855
+
+------------------------------------------------------------------------------
+             |             Robust HC3
+         EXM | Coefficient  std. err.      t    P>|t|     [95% conf. interval]
+-------------+----------------------------------------------------------------
+    Madrassa |   .1747748   .0517796     3.38   0.001     .0730298    .2765197
+             |
+      Income |
+Middle (..)  |  -.2568004   .0592838    -4.33   0.000    -.3732907     -.14031
+Upper (>..)  |  -.3819188   .0683109    -5.59   0.000     -.516147   -.2476907
+             |
+    Location |
+      Urban  |  -.5202111   .0551743    -9.43   0.000    -.6286264   -.4117957
+             |
+      Gender |
+     Female  |   .0963124   .0491435     1.96   0.051    -.0002527    .1928775
+             |
+        Dept |
+    English  |  -.2518323   .0863976    -2.91   0.004    -.4216002   -.0820644
+    History  |  -1.184369   .0846932   -13.98   0.000    -1.350788    -1.01795
+Internati..  |  -.9406512   .0911712   -10.32   0.000    -1.119799   -.7615035
+Political..  |    -1.1033   .0793594   -13.90   0.000    -1.259238   -.9473622
+             |
+         OPM |  -.1935034   .0459727    -4.21   0.000     -.283838   -.1031688
+          CT |  -.1707228   .0462361    -3.69   0.000    -.2615749   -.0798707
+         REL |   .0518437   .0454939     1.14   0.255      -.03755    .1412374
+      POLORI |   .0135907   .0211823     0.64   0.521    -.0280318    .0552131
+             |
+        Year |
+     Year 2  |   .0541738   .0617001     0.88   0.380    -.0670644    .1754121
+     Year 3  |   .1941002   .0721827     2.69   0.007     .0522642    .3359362
+     Year 4  |   .0879654   .0675818     1.30   0.194    -.0448301    .2207609
+             |
+       _cons |    5.45211   .2397098    22.74   0.000      4.98109     5.92313
+------------------------------------------------------------------------------
+
+. 
+. * Export regression terms to CSV
+. preserve
+
+. use "outputs/regression_terms.dta", clear
+
+. export delimited using "outputs/regression terms.csv", replace
+file outputs/regression terms.csv saved
+
+. 
+. * ---------------------------------------------------------------------------
+> ---
+. * 5. Figure 2: Schooling Associations across Adjustment Sets (S0-S3)
+. * ---------------------------------------------------------------------------
+> ---
+. keep if inlist(model, "S0", "S1", "S2", "S3") & term == "Madrassa"
+(145 observations deleted)
+
+. gen y = 4 - real(substr(model, 2, 1))
+
+. gen y_lbl = y + 0.25
+
+. gen str32 est_lbl = string(b, "%5.3f") + "  [" + string(lo, "%5.3f") + ", " +
+>  string(hi, "%5.3f") + "]"
+
+. 
+. twoway ///
+>     (rcap lo hi y if model != "S3", horizontal lcolor("54 88 116") lwidth(med
+> thin) msize(small)) ///
+>     (scatter y b if model != "S3", mcolor("38 78 104") mlcolor(white) mlwidth
+> (vthin) msymbol(O) msize(medlarge)) ///
+>     (rcap lo hi y if model == "S3", horizontal lcolor("168 72 48") lwidth(med
+> thick) msize(small)) ///
+>     (scatter y b if model == "S3", mcolor("168 72 48") mlcolor(white) mlwidth
+> (vthin) msymbol(O) msize(medlarge)) ///
+>     (scatter y_lbl b if model != "S3", msymbol(none) mlabel(est_lbl) mlabposi
+> tion(0) mlabsize(vsmall) mlabcolor("55 64 74")) ///
+>     (scatter y_lbl b if model == "S3", msymbol(none) mlabel(est_lbl) mlabposi
+> tion(0) mlabsize(vsmall) mlabcolor("146 58 36")), ///
+>     yline(1.5 2.5 3.5, lcolor("240 242 245") lwidth(vthin)) ///
+>     xline(0, lcolor("128 136 144") lpattern(dash) lwidth(thin)) ///
+>     ylabel( ///
+>         1 "S3: Plus cognitive dispositions" ///
+>         2 "S2: Plus academic discipline" ///
+>         3 "S1: Current background" ///
+>         4 "S0: Unadjusted", ///
+>         angle(horizontal) labsize(small) labcolor("38 44 50") tlength(1.2) tl
+> color("90 98 106") nogrid) ///
+>     xlabel(0(0.1)0.6, format(%3.1f) labsize(small) labcolor("55 62 70") ///
+>         tlength(1.2) tlcolor("90 98 106") grid glcolor("236 239 242") glwidth
+> (vthin)) ///
+>     ytitle("") ///
+>     xtitle("Difference in extremist attitudes score (B, 95% HC3 CI)", size(me
+> dsmall) color("32 38 44") margin(0 0 0 3)) ///
+>     xscale(range(-0.02 0.63) lcolor("75 82 90") lwidth(vthin)) ///
+>     yscale(range(0.55 4.65) lcolor("75 82 90") lwidth(vthin)) ///
+>     graphregion(color(white) lcolor(white) margin(3 5 3 3)) ///
+>     plotregion(color(white) lstyle(none) margin(2 3 2 2)) ///
+>     xsize(7.2) ysize(3.9) ///
+>     legend(off) scheme(s1color)
+
+. graph export "figures/Figure2_Schooling_Associations.png", width(3000) replac
+> e
+file figures/Figure2_Schooling_Associations.png saved as PNG format
+
+. restore
+
+. 
+. * ---------------------------------------------------------------------------
+> ---
+. * 6. Figure 3: Academic Discipline Contrasts (D0 Unadjusted vs D3 Conditional
+> )
+. * ---------------------------------------------------------------------------
+> ---
+. preserve
+
+. use "outputs/regression_terms.dta", clear
+
+. keep if inlist(model, "D0", "D3") & regexm(term, "^[2-5][.]Dept$")
+(141 observations deleted)
+
+. gen y_base = 5 - real(substr(term, 1, 1))
+
+. gen y = y_base + cond(model == "D0", 0.16, -0.16)
+
+. gen y_lbl = y + cond(model == "D0", 0.19, -0.22)
+
+. gen str12 b_lbl = string(b, "%6.3f")
+
+. 
+. twoway ///
+>     (rcap lo hi y if model == "D0", horizontal lcolor("54 88 116") lwidth(med
+> thin) msize(small)) ///
+>     (scatter y b if model == "D0", mcolor("38 78 104") mlcolor(white) mlwidth
+> (vthin) msymbol(O) msize(medlarge)) ///
+>     (rcap lo hi y if model == "D3", horizontal lcolor("168 72 48") lwidth(med
+> thin) msize(small)) ///
+>     (scatter y b if model == "D3", mcolor("168 72 48") mlcolor(white) mlwidth
+> (vthin) msymbol(S) msize(medlarge)) ///
+>     (scatter y_lbl b if model == "D0", msymbol(none) mlabel(b_lbl) mlabpositi
+> on(0) mlabsize(vsmall) mlabcolor("38 78 104")) ///
+>     (scatter y_lbl b if model == "D3", msymbol(none) mlabel(b_lbl) mlabpositi
+> on(0) mlabsize(vsmall) mlabcolor("148 58 36")), ///
+>     yline(0.5 1.5 2.5, lcolor("236 239 242") lwidth(vthin)) ///
+>     xline(0, lcolor("128 136 144") lpattern(dash) lwidth(thin)) ///
+>     ylabel(0 "Political Science" 1 "International Relations" 2 "History" 3 "E
+> nglish", ///
+>         angle(horizontal) labsize(small) labcolor("38 44 50") tlength(1.2) tl
+> color("90 98 106") nogrid) ///
+>     xlabel(-1.8(0.3)0.0, format(%4.1f) labsize(small) labcolor("55 62 70") //
+> /
+>         tlength(1.2) tlcolor("90 98 106") grid glcolor("236 239 242") glwidth
+> (vthin)) ///
+>     ytitle("") ///
+>     xtitle("Difference from Islamic Studies in extremist attitudes (B, 95% HC
+> 3 CI)", size(medsmall) color("32 38 44") margin(0 0 0 3)) ///
+>     xscale(range(-1.90 0.10) lcolor("75 82 90") lwidth(vthin)) ///
+>     yscale(range(-0.55 3.65) lcolor("75 82 90") lwidth(vthin)) ///
+>     graphregion(color(white) lcolor(white) margin(3 5 3 3)) ///
+>     plotregion(color(white) lstyle(none) margin(2 3 2 2)) ///
+>     xsize(7.2) ysize(4.2) ///
+>     legend(order(2 "Unadjusted (D0)" 4 "Fully conditional (D3)") rows(1) posi
+> tion(12) ///
+>         size(small) color("40 46 52") region(lstyle(none) fcolor(white)) symx
+> size(4)) ///
+>     scheme(s1color)
+
+. graph export "figures/Figure3_Department_Contrasts.png", width(3000) replace
+file figures/Figure3_Department_Contrasts.png saved as PNG format
+
+. restore
+
+. 
+. log close
+      name:  <unnamed>
+       log:  c:\Users\hp\Desktop\Extremisim\FINAL_SUBMISSION_DATA_PACKAGE\outpu
+> ts/stata analysis results.log
+  log type:  text
+ closed on:   1 Jan 2027, 21:32:44
+-------------------------------------------------------------------------------
